@@ -6,3 +6,5 @@
 
 - Dementia is a growing global health concern, with many risk factors tied to lifestyle, demographics, social context, and education—not just medical variables.
 - The goal of this project is to build a binary classification model that predicts whether a person is at risk of dementia (0–100% probability), without using any medical or diagnostic information.
+
+- train.py
