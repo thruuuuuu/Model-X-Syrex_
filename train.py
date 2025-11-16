@@ -2,12 +2,16 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-
+import seaborn as sns
 import json
 import pickle
 from datetime import datetime
 import warnings
 warnings.filterwarnings('ignore')
+
+# Set seaborn style
+sns.set_style("whitegrid")
+plt.rcParams['figure.figsize'] = (10, 6)
 
 # Sklearn imports
 from sklearn.model_selection import (
@@ -69,7 +73,7 @@ class DataLoader:
     """Load and perform initial data exploration"""
     
     @staticmethod
-    def load_data(filepath='Sample dataset01.csv'):
+    def load_data(filepath='Data/raw/nonmedical_features_only.csv'):
         """Load dataset"""
         print("="*80)
         print("LOADING DATA")
@@ -513,7 +517,7 @@ class ModelPersistence:
 # 8. MAIN TRAINING PIPELINE
 # ============================================================================
 
-def main_training_pipeline(filepath='Sample dataset01.csv', tune_hyperparams=False):
+def main_training_pipeline(filepath='Data/raw/nonmedical_features_only.csv', tune_hyperparams=False):
     """Main training pipeline"""
     
     print("\n" + "🚀"*40)
@@ -666,7 +670,7 @@ def predict_new_data(new_data_path, model_path='random_forest_model.pkl',
 if __name__ == "__main__":
     # Train model
     rf_model, preprocessor, metrics, importance_df = main_training_pipeline(
-        filepath='Sample dataset01.csv',
+        filepath='Data/raw/nonmedical_features_only.csv',
         tune_hyperparams=False  # Set to True for hyperparameter tuning
     )
     
